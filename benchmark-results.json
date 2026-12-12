@@ -1,0 +1,60 @@
+{
+  "training": {
+    "dataset": "BEIR SciFact",
+    "split": "train",
+    "queries": 809,
+    "timed_queries_per_engine": 809,
+    "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+    "paradedb": "0.28.0",
+    "documents": 5183,
+    "engines": {
+      "postgres": {
+        "ndcg_at_10": 0.38098,
+        "recall_at_10": 0.54104,
+        "p50_ms": 31.015,
+        "p95_ms": 87.086
+      },
+      "bm25": {
+        "ndcg_at_10": 0.67228,
+        "recall_at_10": 0.79953,
+        "p50_ms": 3.233,
+        "p95_ms": 4.73
+      },
+      "bm25-title": {
+        "ndcg_at_10": 0.62961,
+        "recall_at_10": 0.76595,
+        "p50_ms": 3.249,
+        "p95_ms": 4.703
+      }
+    }
+  },
+  "held_out": {
+    "dataset": "BEIR SciFact",
+    "split": "test",
+    "queries": 300,
+    "timed_queries_per_engine": 900,
+    "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+    "paradedb": "0.28.0",
+    "documents": 5183,
+    "engines": {
+      "postgres": {
+        "ndcg_at_10": 0.3324,
+        "recall_at_10": 0.51222,
+        "p50_ms": 29.464,
+        "p95_ms": 87.46
+      },
+      "bm25": {
+        "ndcg_at_10": 0.66578,
+        "recall_at_10": 0.806,
+        "p50_ms": 3.067,
+        "p95_ms": 4.356
+      },
+      "bm25-title": {
+        "ndcg_at_10": 0.631,
+        "recall_at_10": 0.768,
+        "p50_ms": 3.112,
+        "p95_ms": 4.359
+      }
+    }
+  }
+}

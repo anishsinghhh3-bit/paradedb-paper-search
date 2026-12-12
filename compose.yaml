@@ -1,0 +1,19 @@
+services:
+  db:
+    image: paradedb/paradedb:0.28.0-pg16
+    environment:
+      POSTGRES_DB: paper_search
+      POSTGRES_USER: search
+      POSTGRES_PASSWORD: search-local
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U search -d paper_search"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  data:
